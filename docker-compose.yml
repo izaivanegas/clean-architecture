@@ -1,0 +1,21 @@
+services:
+  mysqlcc:
+    image: mysql:8.0
+    container_name: mysqlcc
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: rootadmin
+      MYSQL_DATABASE: userdb
+      MYSQL_USER: izai
+      MYSQL_PASSWORD: vanegas
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - network
+volumes:
+  mysql_data:
+networks:
+  network:
+    driver: bridge
